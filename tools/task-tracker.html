@@ -389,6 +389,28 @@
 
     .filter-select:focus { border-color: var(--border-focus); }
 
+    .filter-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: color var(--transition);
+    }
+
+    .filter-checkbox-label:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-checkbox {
+      cursor: pointer;
+      accent-color: var(--accent-blue);
+      width: 14px;
+      height: 14px;
+    }
+
     .task-count {
       font-size: 12px;
       color: var(--text-muted);
@@ -849,6 +871,14 @@
           </select>
         </div>
 
+        <!-- Show Done Filter Checkbox -->
+        <div class="filter-group">
+          <label class="filter-checkbox-label" for="show-done">
+            <input type="checkbox" id="show-done" class="filter-checkbox" />
+            <span>Show Done</span>
+          </label>
+        </div>
+
         <!-- Sort -->
         <div class="filter-group">
           <label class="filter-group__label" for="sort-by">Sort by</label>
@@ -996,6 +1026,7 @@
       filterStatus:  'all',       // 'all' | 'pending' | 'in-progress' | 'done' | 'blocked'
       filterProject: 'all',       // 'all' | <project name>
       sortBy: 'target-asc',       // 'target-asc' | 'target-desc' | 'project-asc' | 'title-asc'
+      showDone:      false,       // boolean — when false, exclude 'done' tasks (default false)
 
       /** Track which task is being edited (null = add mode) */
       editingTaskId: null,
@@ -1339,6 +1370,8 @@
       // Filter by status
       if (appState.filterStatus !== 'all') {
         tasks = tasks.filter(t => t.status === appState.filterStatus);
+      } else if (!appState.showDone) {
+        tasks = tasks.filter(t => t.status !== 'done');
       }
 
       // Filter by special views or project
@@ -1440,6 +1473,10 @@
           emptyEl.querySelector('.empty-state__heading').textContent = 'No tasks before today';
           emptyEl.querySelector('.empty-state__sub').innerHTML =
             'No tasks have a due date before today.';
+        } else if (!appState.showDone && appState.filterStatus === 'all' && totalCount > 0) {
+          emptyEl.querySelector('.empty-state__heading').textContent = 'No active tasks';
+          emptyEl.querySelector('.empty-state__sub').innerHTML =
+            'All matching tasks are completed. Select <strong>Show Done</strong> to view them.';
         } else {
           emptyEl.querySelector('.empty-state__heading').textContent = 'No matching tasks';
           emptyEl.querySelector('.empty-state__sub').innerHTML =
@@ -1707,6 +1744,18 @@
       filterSel.value = appState.filterStatus;
       filterSel.addEventListener('change', () => {
         appState.filterStatus = filterSel.value;
+        renderTaskList();
+      });
+
+      // Show Done checkbox
+      const showDoneCb = document.getElementById('show-done');
+      showDoneCb.checked = appState.showDone;
+      showDoneCb.addEventListener('change', () => {
+        appState.showDone = showDoneCb.checked;
+        if (!appState.showDone && appState.filterStatus === 'done') {
+          appState.filterStatus = 'all';
+          filterSel.value = 'all';
+        }
         renderTaskList();
       });
 
