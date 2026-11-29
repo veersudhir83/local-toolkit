@@ -1,0 +1,728 @@
+{
+  "app": "Lineage Studio",
+  "version": "3.1",
+  "exportedAt": "2026-11-26T16:22:52.877Z",
+  "people": [
+    {
+      "id": "p_mwxlkqyh_d74f0",
+      "givenName": "Srinivasarao",
+      "surname": "Veeravalli",
+      "mobile": "+91 9848286690",
+      "info": "Born 1960, Business Man",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxlkqyh_ksj70",
+      "givenName": "Sudheer kumar",
+      "surname": "Veeravalli",
+      "mobile": "+91 9966377798",
+      "info": "",
+      "profession": "IT Professional",
+      "bornYear": 1984,
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxlkqyh_hrf5a",
+      "givenName": "Sruthi",
+      "surname": "Veeravalli",
+      "mobile": "+91 9966376761",
+      "info": "",
+      "profession": "Content Creator",
+      "bornYear": 1987,
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxlkqyh_8ktas",
+      "givenName": "Sushruth",
+      "surname": "Veeravalli",
+      "mobile": "+91 8309550750",
+      "info": "",
+      "profession": "Student",
+      "bornYear": 2011,
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxm1kbh_exeevw",
+      "givenName": "Ravinder",
+      "surname": "Addaguduru",
+      "mobile": "+91 9849011029",
+      "info": "",
+      "profession": "Business Man",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxm2bir_ulth19",
+      "givenName": "Bhavani",
+      "surname": "Addaguduru",
+      "mobile": "+91 6303698239",
+      "info": "",
+      "profession": "Homemaker",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxo0bkt_e1o8jk",
+      "givenName": "Hanumantha Rao",
+      "surname": "Veeravalli",
+      "mobile": "",
+      "info": "Passed Away",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxo13rv_z3y6vb",
+      "givenName": "Jaganmohini",
+      "surname": "Veeravalli",
+      "mobile": "",
+      "info": "Passed Away",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": 2012,
+      "deceased": true
+    },
+    {
+      "id": "p_mwxq64t9_q2s46g",
+      "givenName": "Lingaiah",
+      "surname": "Addaguduru",
+      "mobile": "",
+      "info": "",
+      "profession": "Freedom Fighter",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxq6l17_8mhqt4",
+      "givenName": "Savithramma",
+      "surname": "Addaguduru",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxq8dk2_tly6b3",
+      "givenName": "Bhushaiah",
+      "surname": "Veeramalla",
+      "mobile": "",
+      "info": "",
+      "profession": "Govt Employee",
+      "bornYear": "",
+      "deathYear": 2019,
+      "deceased": true
+    },
+    {
+      "id": "p_mwxq98le_tcyn5i",
+      "givenName": "Chandrakala",
+      "surname": "Veeramalla",
+      "mobile": "",
+      "info": "",
+      "profession": "Business",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqdq43_uyzcdm",
+      "givenName": "Ranganayakamma",
+      "surname": "Nakirikanti",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": 2024,
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqesti_86cg7k",
+      "givenName": "Sambasivarao",
+      "surname": "Veeravalli",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqgx5r_xxpa0q",
+      "givenName": "Indumathi",
+      "surname": "Rachuri",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqiqf7_zq8o4a",
+      "givenName": "Pushpalatha",
+      "surname": "Anumolu",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxqmi9z_wzbbsq",
+      "givenName": "Vijayalakshmi",
+      "surname": "Doradla",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqnd4t_us3y39",
+      "givenName": "Veerayya",
+      "surname": "Nakirikanti",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqoew0_9z966h",
+      "givenName": "Subbamma",
+      "surname": "Veeravalli",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxqre3e_4mgfk6",
+      "givenName": "Prabhakar",
+      "surname": "Anumolu",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqs08k_m4dfht",
+      "givenName": "Kodanda Ramaswamy",
+      "surname": "Doradla",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxqsr20_84w1mn",
+      "givenName": "Seetharamulu",
+      "surname": "Rachuri",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxquues_ohtefr",
+      "givenName": "Aruna",
+      "surname": "Vuppala",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqvsew_yparuh",
+      "givenName": "Lakshmi",
+      "surname": "Boddu",
+      "mobile": "",
+      "info": "",
+      "profession": "Business",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxqwcg9_zd965d",
+      "givenName": "Lalitha",
+      "surname": "Nakirikanti",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": true
+    },
+    {
+      "id": "p_mwxqwynp_frksu1",
+      "givenName": "Srinivas",
+      "surname": "Nakirikanti",
+      "mobile": "",
+      "info": "",
+      "profession": "Business",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxqxlfh_cj4uur",
+      "givenName": "Radha",
+      "surname": "Kodumuri",
+      "mobile": "",
+      "info": "",
+      "profession": "Business",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxr4xk0_zgnlhh",
+      "givenName": "Padmavathi",
+      "surname": "Veeravalli",
+      "mobile": "+91 9963392963",
+      "info": "",
+      "profession": "",
+      "bornYear": "",
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxrfsjo_1z5rhd",
+      "givenName": "Vamshi",
+      "surname": "Addaguduru",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": 1985,
+      "deathYear": "",
+      "deceased": false
+    },
+    {
+      "id": "p_mwxrge2d_abn368",
+      "givenName": "Bindu",
+      "surname": "Vasa",
+      "mobile": "",
+      "info": "",
+      "profession": "",
+      "bornYear": 1989,
+      "deathYear": "",
+      "deceased": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxlkqyh_d74f0",
+      "childId": "p_mwxlkqyh_ksj70"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxlkqyh_ksj70",
+        "p_mwxlkqyh_hrf5a"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxlkqyh_hrf5a",
+      "childId": "p_mwxlkqyh_8ktas"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxlkqyh_ksj70",
+      "childId": "p_mwxlkqyh_8ktas"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm1kbh_exeevw",
+      "childId": "p_mwxlkqyh_hrf5a"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxm1kbh_exeevw",
+        "p_mwxm2bir_ulth19"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm2bir_ulth19",
+      "childId": "p_mwxlkqyh_hrf5a"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxlkqyh_d74f0"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxo0bkt_e1o8jk",
+        "p_mwxo13rv_z3y6vb"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxlkqyh_d74f0"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxq64t9_q2s46g",
+      "childId": "p_mwxm1kbh_exeevw"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxq64t9_q2s46g",
+        "p_mwxq6l17_8mhqt4"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxq6l17_8mhqt4",
+      "childId": "p_mwxm1kbh_exeevw"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxq8dk2_tly6b3",
+      "childId": "p_mwxm2bir_ulth19"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxq8dk2_tly6b3",
+        "p_mwxq98le_tcyn5i"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxq98le_tcyn5i",
+      "childId": "p_mwxm2bir_ulth19"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxqdq43_uyzcdm"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxqdq43_uyzcdm"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxqesti_86cg7k"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxqesti_86cg7k"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxqgx5r_xxpa0q"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxqgx5r_xxpa0q"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxqiqf7_zq8o4a"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxqiqf7_zq8o4a"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo0bkt_e1o8jk",
+      "childId": "p_mwxqmi9z_wzbbsq"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxo13rv_z3y6vb",
+      "childId": "p_mwxqmi9z_wzbbsq"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxqdq43_uyzcdm",
+        "p_mwxqnd4t_us3y39"
+      ]
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxqesti_86cg7k",
+        "p_mwxqoew0_9z966h"
+      ]
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxqiqf7_zq8o4a",
+        "p_mwxqre3e_4mgfk6"
+      ]
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxqmi9z_wzbbsq",
+        "p_mwxqs08k_m4dfht"
+      ]
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxqgx5r_xxpa0q",
+        "p_mwxqsr20_84w1mn"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxquues_ohtefr"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxquues_ohtefr"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxqvsew_yparuh"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxqvsew_yparuh"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxqwcg9_zd965d"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxqwcg9_zd965d"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxqwynp_frksu1"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxqwynp_frksu1"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxqxlfh_cj4uur"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxqxlfh_cj4uur"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqdq43_uyzcdm",
+      "childId": "p_mwxr4xk0_zgnlhh"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxqnd4t_us3y39",
+      "childId": "p_mwxr4xk0_zgnlhh"
+    },
+    {
+      "type": "spouse",
+      "ids": [
+        "p_mwxr4xk0_zgnlhh",
+        "p_mwxlkqyh_d74f0"
+      ]
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxr4xk0_zgnlhh",
+      "childId": "p_mwxlkqyh_ksj70"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm1kbh_exeevw",
+      "childId": "p_mwxrfsjo_1z5rhd"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm2bir_ulth19",
+      "childId": "p_mwxrfsjo_1z5rhd"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm1kbh_exeevw",
+      "childId": "p_mwxrge2d_abn368"
+    },
+    {
+      "type": "parent_child",
+      "parentId": "p_mwxm2bir_ulth19",
+      "childId": "p_mwxrge2d_abn368"
+    }
+  ],
+  "positionOverrides": {
+    "p_mwxlkqyh_d74f0": {
+      "x": -488.00197788849255,
+      "y": 549.6869245024293
+    },
+    "p_mwxo0bkt_e1o8jk": {
+      "x": -425.0516294455347,
+      "y": 52.165374128257895
+    },
+    "p_mwxo13rv_z3y6vb": {
+      "x": -139.10336302874705,
+      "y": 56.27167682631678
+    },
+    "p_mwxm2bir_ulth19": {
+      "x": 732.1763393790609,
+      "y": 156.15716121095414
+    },
+    "p_mwxm1kbh_exeevw": {
+      "x": 459.6603920996362,
+      "y": 155.83899637113794
+    },
+    "p_mwxq64t9_q2s46g": {
+      "x": 277.58424440356436,
+      "y": -190.22959866928807
+    },
+    "p_mwxq6l17_8mhqt4": {
+      "x": 603.4373041523434,
+      "y": -175.7093798338449
+    },
+    "p_mwxq8dk2_tly6b3": {
+      "x": 942.4217376708984,
+      "y": -131.82022094726562
+    },
+    "p_mwxq98le_tcyn5i": {
+      "x": 1250.972427368164,
+      "y": -137.57442474365234
+    },
+    "p_mwxqdq43_uyzcdm": {
+      "x": -1939.1155508943602,
+      "y": 288.0968824846978
+    },
+    "p_mwxqesti_86cg7k": {
+      "x": -1140.4006975830214,
+      "y": 300.68053989203946
+    },
+    "p_mwxqgx5r_xxpa0q": {
+      "x": -3152.0050998714974,
+      "y": 295.1323166457284
+    },
+    "p_mwxqiqf7_zq8o4a": {
+      "x": -3785.272068071991,
+      "y": 280.87450501561483
+    },
+    "p_mwxqmi9z_wzbbsq": {
+      "x": -4474.9383941150945,
+      "y": 278.6181110072912
+    },
+    "p_mwxqnd4t_us3y39": {
+      "x": -1672.6230025612845,
+      "y": 292.41859262635586
+    },
+    "p_mwxqoew0_9z966h": {
+      "x": -858.3735404374547,
+      "y": 295.9870158666891
+    },
+    "p_mwxqre3e_4mgfk6": {
+      "x": -3516.8062878866463,
+      "y": 282.6050933730804
+    },
+    "p_mwxqs08k_m4dfht": {
+      "x": -4187.000085769213,
+      "y": 281.26518864380165
+    },
+    "p_mwxqsr20_84w1mn": {
+      "x": -2838.8967272158698,
+      "y": 290.45814406343504
+    },
+    "p_mwxlkqyh_hrf5a": {
+      "x": -429.86865699299784,
+      "y": 954.9283425316887
+    },
+    "p_mwxlkqyh_ksj70": {
+      "x": -796.451036362234,
+      "y": 957.8924208839222
+    },
+    "p_mwxlkqyh_8ktas": {
+      "x": -628.1633049874465,
+      "y": 1201.856379892064
+    },
+    "p_mwxquues_ohtefr": {
+      "x": -2452.256158643728,
+      "y": 573.9925962529993
+    },
+    "p_mwxqvsew_yparuh": {
+      "x": -2158.8391427217825,
+      "y": 570.2443776237087
+    },
+    "p_mwxqwcg9_zd965d": {
+      "x": -1841.7653957073173,
+      "y": 568.6813879301786
+    },
+    "p_mwxqwynp_frksu1": {
+      "x": -1552.685535411049,
+      "y": 573.416204174586
+    },
+    "p_mwxqxlfh_cj4uur": {
+      "x": -1267.553926183515,
+      "y": 567.5016246206346
+    },
+    "p_mwxr4xk0_zgnlhh": {
+      "x": -806.2369041442871,
+      "y": 555.4636306762695
+    },
+    "p_mwxrfsjo_1z5rhd": {
+      "x": 526.774007161458,
+      "y": 751.7444661458334
+    },
+    "p_mwxrge2d_abn368": {
+      "x": 1006.6599324544268,
+      "y": 750.0422846476238
+    }
+  }
+}
