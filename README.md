@@ -12,10 +12,13 @@ A zero-install, zero-dependency local productivity suite that runs entirely in y
 |------|--------|-------------|
 | ⚡ [API Client](#-api-client) | ✅ Ready | Send HTTP requests, inspect responses, manage collections |
 | ✅ [Task Tracker](#-task-tracker) | ✅ Ready | Create tasks with dates, notes, and status tracking — all local |
-| 📋 JSON Formatter | 🔜 Coming Soon | Paste, format, validate JSON — tree view, diff mode |
-| 🕐 Cron Helper | 🔜 Coming Soon | Build and explain cron expressions visually |
-| 🔐 Encoder / Decoder | 🔜 Coming Soon | Base64, URL encoding, JWT decoder, hash generator |
-| 📝 Markdown Preview | 🔜 Coming Soon | Split-pane Markdown editor with HTML export |
+| 📋 [JSON Formatter](#-json-formatter) | ✅ Ready | Paste, format, validate JSON — syntax highlight, tree view, diff mode |
+| 🕐 [Cron Helper](#-cron-helper) | ✅ Ready | Build and explain cron expressions visually with next-run preview |
+| 🔐 [Encoder / Decoder](#-encoder--decoder) | ✅ Ready | Base64, URL encoding, JWT decoder, hash generator |
+| 📝 [Markdown Preview](#-markdown-preview) | ✅ Ready | Split-pane Markdown editor with HTML copy and export |
+| 🏢 [Company Research](#-company-research) | ✅ Ready | Track and compare companies across 12 key parameters |
+| 🧠 [AI Prompt Library](#-ai-prompt-library) | ✅ Ready | 100+ curated AI prompts for career, automation, and productivity |
+| 📊 [Program Tracker](#-program-tracker) | ✅ Ready | Track health, timelines, risks, and weekly pulse across sub-projects |
 | 🌳 [Family Tree](tools/family_tree.html) | ✅ Ready | Interactive offline family tree builder with JSON import/export ([sample](tools/family_tree.json)) |
 
 ---
@@ -240,6 +243,167 @@ Tasks are stored as a JSON array in `localStorage` under key `localkit_tasks`:
 
 ---
 
+## 📋 JSON Formatter
+
+A JSON formatting and validation tool at [`tools/json-formatter.html`](tools/json-formatter.html).
+
+### Features
+
+- **Format** — pretty-print pasted JSON with configurable indentation
+- **Minify** — strip whitespace to produce compact JSON
+- **Validate** — instant error feedback with the exact parse failure message
+- **Stats** — key count, depth, array length, and character count
+- **Three output views:**
+  - **Pretty** — syntax-highlighted formatted output
+  - **Tree** — interactive collapsible node tree with expand/collapse all
+  - **Raw** — unformatted text
+- **Diff mode** — paste two JSON documents side-by-side and highlight the differences
+- **Copy** — copy formatted output to clipboard
+
+### Usage
+
+1. Open `index.html` → click **JSON Formatter**
+2. Paste JSON into the input area
+3. Click **Format** (or press `Ctrl+Enter`) to validate and render output
+4. Switch between **Pretty**, **Tree**, and **Raw** tabs to change the view
+5. Click **Minify** to produce compact output
+6. Use the **Diff** tab: paste version A and version B, then click **Diff** to compare
+
+---
+
+## 🕐 Cron Helper
+
+A cron expression builder and explainer at [`tools/cron-helper.html`](tools/cron-helper.html).
+
+### Features
+
+- **Expression bar** — type or paste any 5-field cron expression
+- **Visual field builder** — dedicated editors for minute, hour, day-of-month, month, and day-of-week; changes instantly update the expression
+- **Plain-English explanation** — describes what the expression does in readable text
+- **Presets** — one-click common schedules (every minute, hourly, daily, weekly, monthly, etc.)
+- **Next-run preview** — shows the next N scheduled execution times with relative timestamps
+
+### Usage
+
+1. Open `index.html` → click **Cron Helper**
+2. Type a cron expression in the expression bar, or use the visual field builder chips
+3. Read the plain-English explanation below
+4. Check the **Next runs** list to verify the schedule
+5. Click a **Preset** to load a common schedule
+
+---
+
+## 🔐 Encoder / Decoder
+
+An encoding and hashing toolkit at [`tools/encoder-decoder.html`](tools/encoder-decoder.html).
+
+### Modes
+
+| Mode | What it does |
+|------|-------------|
+| **Base64** | Encode text to Base64 or decode Base64 back to text |
+| **URL** | Percent-encode a string or decode a percent-encoded URL |
+| **JWT** | Paste a JWT token to decode and inspect its header, payload, and signature |
+| **Hash** | Generate SHA-256, SHA-1, or MD5 hashes of any input text |
+
+### Usage
+
+1. Open `index.html` → click **Encoder / Decoder**
+2. Select a mode tab: **Base64**, **URL**, **JWT**, or **Hash**
+3. Paste or type input; output updates live
+4. For JWT, the header and payload are decoded and displayed as formatted JSON
+5. Click **Copy** to copy the output
+
+---
+
+## 📝 Markdown Preview
+
+A split-pane Markdown editor at [`tools/markdown-preview.html`](tools/markdown-preview.html).
+
+### Features
+
+- **Live preview** — rendered output updates as you type
+- **Markdown support** — headings, bold, italic, strikethrough, links, images, code blocks, fenced code, blockquotes, ordered and unordered lists, tables, and hard line breaks
+- **Copy HTML** — copies the rendered HTML to the clipboard (`Ctrl+Shift+C`)
+- **Export HTML** — downloads a standalone `.html` file of the rendered output (`Ctrl+Shift+E`)
+- **Word wrap** toggle for long lines
+- **Clear** — wipe the editor with one click
+- **Light / dark theme** toggle
+
+### Usage
+
+1. Open `index.html` → click **Markdown Preview**
+2. Type or paste Markdown in the left pane; the right pane renders live
+3. Click **Copy HTML** to copy the rendered output or **Export HTML** to download it
+
+---
+
+## 🏢 Company Research
+
+A company tracking and comparison tool at [`tools/company-research.html`](tools/company-research.html).
+
+### Features
+
+- **Add / Edit / Delete** company profiles via a modal form
+- **12 tracked parameters** per company: name, about, industry, employee count, HQ location, founded year, revenue, website, operating locations, services offered, recent news, and notes
+- **Card grid view** — each company shown as a card with key stats at a glance
+- **Search** — filter cards by company name or industry in real time
+- **Persistent** — all data saved to `localStorage` under key `researchCompanies`
+
+### Usage
+
+1. Open `index.html` → click **Company Research**
+2. Click **Add Company** to open the form and fill in the fields you have
+3. Click a card to edit or delete an existing company profile
+4. Use the search box to filter by name or industry
+
+---
+
+## 🧠 AI Prompt Library
+
+A curated prompt reference at [`tools/prompts.html`](tools/prompts.html).
+
+### Features
+
+- **100+ prompts** organised across 16 categories
+- **Categories include:** Career Direction, Learning & Upskilling, Job Preparation, Interview Preparation, Salary & Negotiation, Leadership & Growth, Networking & Branding, Communication Skills, Work Automation, Daily Task Automation, Content & Social Media, High-Income Skills, Productivity & Focus, Program Management, DevOps & Technical, and more
+- **Click to copy** — click any prompt to copy it to the clipboard
+- **Search** — filter prompts by keyword
+
+### Usage
+
+1. Open `index.html` → click **AI Prompt Library**
+2. Browse by category or use the search box to find prompts by topic
+3. Click a prompt card to copy it, then paste it into your AI tool of choice
+
+---
+
+## 📊 Program Tracker
+
+A multi-project program management dashboard at [`tools/program-tracker.html`](tools/program-tracker.html). Track the overall health of a program across multiple sub-projects, with views for focus areas, timelines, risks, and weekly pulse.
+
+### Features
+
+- **Project sidebar** — manage multiple projects; filter all views by project
+- **Five dashboard tabs:**
+  - **💊 Program Health** — overall RAG status per project with commentary
+  - **🎯 Focus Areas** — key themes and priorities for the current period
+  - **📅 Timeline** — activity-level milestone tracking with status and dates
+  - **⚠ Risks** — risk register with likelihood, impact, and mitigation notes
+  - **📊 Weekly Pulse** — week-by-week status updates; navigate between weeks
+- **Add / Edit / Delete** entries in every section via modal forms
+- **Import / Export** — load and save program data as a `.json` file
+- **Persistent** — working copy saved to `localStorage`; can also load from a hosted JSON file
+
+### Usage
+
+1. Open `index.html` → click **Program Tracker**
+2. Create a project using `＋` in the Projects sidebar
+3. Navigate tabs to add health updates, focus areas, timeline activities, risks, and weekly pulse entries
+4. Click **⬇ Export** to save a snapshot; **⬆ Import** to restore one
+
+---
+
 ## Browser Compatibility
 
 | Browser | Minimum Version |
@@ -258,11 +422,20 @@ Tasks are stored as a JSON array in `localStorage` under key `localkit_tasks`:
 LocalKit is a **collection of self-contained single-file HTML tools** served from a shared launcher:
 
 ```
-index.html              ← Tool launcher / hub
+index.html                    ← Tool launcher / hub
 tools/
-├── api-client.html     ← API Client (complete)
-├── api-sample.json     ← Example collection export
-└── task-tracker.html   ← Task Tracker (complete)
+├── api-client.html           ← API Client
+├── api-sample.json           ← Example collection export
+├── task-tracker.html         ← Task Tracker
+├── json-formatter.html       ← JSON Formatter
+├── cron-helper.html          ← Cron Helper
+├── encoder-decoder.html      ← Encoder / Decoder
+├── markdown-preview.html     ← Markdown Preview
+├── company-research.html     ← Company Research
+├── prompts.html              ← AI Prompt Library
+├── program-tracker.html      ← Program Tracker
+├── family_tree.html          ← Family Tree
+└── family_tree.json          ← Example family tree export
 ```
 
 Each tool is fully self-contained:
