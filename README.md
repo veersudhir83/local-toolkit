@@ -16,6 +16,7 @@ A zero-install, zero-dependency local productivity suite that runs entirely in y
 | 🕐 Cron Helper | 🔜 Coming Soon | Build and explain cron expressions visually |
 | 🔐 Encoder / Decoder | 🔜 Coming Soon | Base64, URL encoding, JWT decoder, hash generator |
 | 📝 Markdown Preview | 🔜 Coming Soon | Split-pane Markdown editor with HTML export |
+| 🌳 [Family Tree](tools/family_tree.html) | ✅ Ready | Interactive offline family tree builder with JSON import/export ([sample](tools/family_tree.json)) |
 
 ---
 
