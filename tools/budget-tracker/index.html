@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Budget Tracker — Personal Finance Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23323233'/><text x='16' y='23' font-size='20' text-anchor='middle' font-family='system-ui,sans-serif'>💰</text></svg>" />
   <meta name="description" content="Track your income and expenses with style." />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -12,10 +13,14 @@
   <!-- ── Navbar ──────────────────────────────────────────────────────── -->
   <nav class="navbar">
     <div class="navbar__inner">
-      <a href="index.html" class="navbar__brand">
-        <div class="navbar__logo">💰</div>
-        <span class="navbar__brand-name">Budget<span>Flow</span></span>
-      </a>
+      <div class="navbar__brand-group">
+        <a href="../../index.html" class="navbar__back" title="Back to LocalKit"><span>🧰</span><span class="navbar__back-label">LocalKit</span></a>
+        <span class="navbar__divider">/</span>
+        <a href="index.html" class="navbar__brand">
+          <div class="navbar__logo">💰</div>
+          <span class="navbar__brand-name">Budget<span>Flow</span></span>
+        </a>
+      </div>
       <div class="navbar__nav">
         <a href="index.html"     class="navbar__link navbar__link--active">Transactions</a>
         <a href="dashboard.html" class="navbar__link">Dashboard</a>

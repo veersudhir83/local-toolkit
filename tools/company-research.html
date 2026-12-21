@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Company Research Dashboard — compare companies side-by-side across 12 key parameters." />
   <title>Company Research Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23323233'/><text x='16' y='23' font-size='20' text-anchor='middle' font-family='system-ui,sans-serif'>🏢</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,11 +56,16 @@
       gap: 2px;
     }
     .back-link {
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--muted2);
       text-decoration: none;
       transition: color 0.2s;
       margin-bottom: 2px;
+      width: fit-content;
     }
     .back-link:hover {
       color: var(--accent3);
@@ -276,7 +282,7 @@
 <div class="page">
   <nav>
     <div class="nav-brand">
-      <a href="../index.html" class="back-link">← Back to LocalKit</a>
+      <a href="../index.html" class="back-link" title="Back to LocalKit">🧰 LocalKit</a>
       <h1 class="nav-title">Company <span>Research Dashboard</span></h1>
       <p class="nav-subtitle">Compare companies side-by-side across 12 key parameters</p>
     </div>
