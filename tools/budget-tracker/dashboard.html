@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BudgetFlow</title>
+  <meta name="description" content="Visual insights into your personal finances." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">
+        <div class="navbar__logo">💰</div>
+        <span class="navbar__brand-name">Budget<span>Flow</span></span>
+      </a>
+      <div class="navbar__nav">
+        <a href="index.html"     class="navbar__link">Transactions</a>
+        <a href="dashboard.html" class="navbar__link navbar__link--active">Dashboard</a>
+      </div>
+      <div class="navbar__actions">
+        <a href="index.html" class="btn btn--outline">+ Add Transaction</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero (compact strip) ────────────────────────────────────────── -->
+  <section class="hero hero--dashboard">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__content">
+      <div class="hero__eyebrow">Analytics</div>
+      <h1 class="hero__title">Financial Insights</h1>
+      <p class="hero__sub">Spending patterns, trends, and budget overview.</p>
+    </div>
+  </section>
+
+  <!-- ── Page Body ───────────────────────────────────────────────────── -->
+  <main class="page-body">
+
+    <!-- Filter Controls -->
+    <div class="dash-controls fade-up">
+      <div class="dash-controls__group">
+        <label for="dash-month">Filter by Month</label>
+        <input type="month" id="dash-month" />
+      </div>
+      <div class="dash-controls__group">
+        <label for="dash-year-range">Filter by Year</label>
+        <select id="dash-year-range"></select>
+      </div>
+      <button class="btn btn--outline" id="dash-reset" style="align-self:flex-end">↺ Reset</button>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="summary summary--4" aria-label="Key metrics">
+      <div class="card card--income fade-up">
+        <div class="card__icon">↑</div>
+        <span class="card__label">Income</span>
+        <span class="card__amount" id="dash-income">$0.00</span>
+      </div>
+      <div class="card card--expense fade-up">
+        <div class="card__icon">↓</div>
+        <span class="card__label">Expenses</span>
+        <span class="card__amount" id="dash-expense">$0.00</span>
+      </div>
+      <div class="card card--balance fade-up">
+        <div class="card__icon">⚖️</div>
+        <span class="card__label">Net Balance</span>
+        <span class="card__amount" id="dash-balance">$0.00</span>
+      </div>
+      <div class="card fade-up" style="border-color:rgba(99,102,241,0.2)">
+        <div class="card__icon" style="background:rgba(99,102,241,0.12)">📋</div>
+        <span class="card__label">Transactions</span>
+        <span class="card__amount" id="dash-count" style="color:var(--clr-primary-2)">0</span>
+      </div>
+    </section>
+
+    <!-- Row 1: Bar + Line -->
+    <div class="chart-grid">
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Monthly Income vs Expenses</div>
+            <div class="chart-card__subtitle">Full history — all months</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--neutral">Bar Chart</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="chart-monthly-bar"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Cumulative Balance Trend</div>
+            <div class="chart-card__subtitle">Running net balance over time</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--neutral">Line Chart</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="chart-trend-line"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Donuts -->
+    <div class="chart-grid">
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Expenses by Category</div>
+            <div class="chart-card__subtitle">Where your money goes</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--expense">Expenses</span>
+        </div>
+        <div class="chart-card__body chart-card__body--donut">
+          <canvas id="chart-expense-donut"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Income by Category</div>
+            <div class="chart-card__subtitle">Where your money comes from</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--income">Income</span>
+        </div>
+        <div class="chart-card__body chart-card__body--donut">
+          <canvas id="chart-income-donut"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Breakdown Table -->
+    <div class="chart-card fade-up">
+      <div class="chart-card__header">
+        <div>
+          <div class="chart-card__title">Category Breakdown</div>
+          <div class="chart-card__subtitle">Detailed breakdown by category and type</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="breakdown-table" id="breakdown-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="num">Total</th>
+              <th class="num">Count</th>
+              <th class="num">Avg / Transaction</th>
+              <th>Share of Type</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+        <div class="transactions__empty hidden" id="dash-empty" style="border:none;border-radius:0">
+          <span class="transactions__empty-icon">📊</span>
+          <p>No transactions match the selected period.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

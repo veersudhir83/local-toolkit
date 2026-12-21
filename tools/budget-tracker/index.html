@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — Personal Finance Dashboard</title>
+  <meta name="description" content="Track your income and expenses with style." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">
+        <div class="navbar__logo">💰</div>
+        <span class="navbar__brand-name">Budget<span>Flow</span></span>
+      </a>
+      <div class="navbar__nav">
+        <a href="index.html"     class="navbar__link navbar__link--active">Transactions</a>
+        <a href="dashboard.html" class="navbar__link">Dashboard</a>
+      </div>
+      <div class="navbar__actions">
+        <!-- Local file buttons -->
+        <button class="btn btn--outline" id="export-btn" title="Export transactions to JSON">⬇ Export</button>
+        <label class="btn btn--outline" title="Import transactions from JSON">
+          ⬆ Import
+          <input type="file" id="import-input" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero (compact strip) ────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__content">
+      <div class="hero__eyebrow">Personal Finance</div>
+      <h1 class="hero__title">Your Money, Under Control</h1>
+      <p class="hero__sub">Track every dollar. Know exactly where you stand.</p>
+    </div>
+  </section>
+
+  <!-- ── Page Body ───────────────────────────────────────────────────── -->
+  <main class="page-body page-body--narrow">
+
+    <!-- Import status toast -->
+    <div id="import-status-wrap" class="hidden">
+      <div class="toolbar">
+        <span class="toolbar__hint" id="import-status"></span>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="summary" aria-label="Financial summary">
+      <div class="card card--balance fade-up">
+        <div class="card__icon">⚖️</div>
+        <span class="card__label">Net Balance</span>
+        <span class="card__amount" id="balance">$0.00</span>
+      </div>
+      <div class="card card--income fade-up">
+        <div class="card__icon">↑</div>
+        <span class="card__label">Total Income</span>
+        <span class="card__amount" id="total-income">$0.00</span>
+      </div>
+      <div class="card card--expense fade-up">
+        <div class="card__icon">↓</div>
+        <span class="card__label">Total Expenses</span>
+        <span class="card__amount" id="total-expense">$0.00</span>
+      </div>
+    </section>
+
+    <!-- Add Transaction -->
+    <section class="add-section fade-up" aria-label="Add a transaction">
+      <button class="btn--toggle" id="toggle-form-btn" aria-expanded="false">
+        Add a Transaction
+      </button>
+
+      <form class="form hidden" id="transaction-form" novalidate>
+        <div class="form__row">
+          <div class="form__group">
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="e.g. Monthly salary, Coffee…" required autocomplete="off" />
+          </div>
+          <div class="form__group">
+            <label for="amount">Amount (USD)</label>
+            <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group">
+            <label for="type">Type</label>
+            <select id="type">
+              <option value="income">↑ Income</option>
+              <option value="expense" selected>↓ Expense</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Salary">💼 Salary</option>
+              <option value="Freelance">🧑‍💻 Freelance</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Rent">🏠 Rent</option>
+              <option value="Transport">🚗 Transport</option>
+              <option value="Utilities">⚡ Utilities</option>
+              <option value="Health">❤️ Health</option>
+              <option value="Entertainment">🎬 Entertainment</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Save Transaction</button>
+          <button type="button" class="btn btn--secondary" id="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters -->
+    <div class="filters" role="search" aria-label="Filter transactions">
+      <input
+        type="text"
+        class="filters__search"
+        id="search"
+        placeholder="Search transactions…"
+        aria-label="Search by description"
+        autocomplete="off"
+      />
+      <select class="filters__select" id="filter-type" aria-label="Filter by type">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <select class="filters__select" id="filter-category" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="Salary">Salary</option>
+        <option value="Freelance">Freelance</option>
+        <option value="Food">Food</option>
+        <option value="Rent">Rent</option>
+        <option value="Transport">Transport</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Health">Health</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <!-- Transaction List -->
+    <section aria-label="Transaction list">
+      <div class="section-header" style="margin-bottom:0.75rem">
+        <h2>Recent Transactions</h2>
+        <span class="txn-count" id="txn-count">0 entries</span>
+      </div>
+
+      <div class="transactions__empty hidden" id="empty-state">
+        <span class="transactions__empty-icon">📭</span>
+        <p>No transactions yet.<br>Add one above to get started.</p>
+      </div>
+      <ul class="transactions__list" id="transaction-list" aria-label="Transaction list"></ul>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
