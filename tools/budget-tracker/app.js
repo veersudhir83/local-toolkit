@@ -56,6 +56,7 @@ const CAT_ICONS = {
   Utilities:     '⚡',
   Health:        '❤️',
   Entertainment: '🎬',
+  Clothing:      '👕',
   Other:         '📦',
 };
 

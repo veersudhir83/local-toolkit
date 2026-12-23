@@ -25,6 +25,7 @@ const CATEGORY_COLORS = {
   Utilities:     '#06b6d4',
   Health:        '#22d3a0',
   Entertainment: '#f97316',
+  Clothing:      '#ec4899',
   Other:         '#6b7599',
 };
 
