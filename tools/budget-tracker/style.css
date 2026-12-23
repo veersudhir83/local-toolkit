@@ -875,7 +875,8 @@ body::before {
   white-space: nowrap;
 }
 
-.txn__cat-pill {
+.txn__cat-pill,
+.txn__payment-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -886,6 +887,13 @@ body::before {
   border-radius: var(--radius-full);
   padding: 0.1rem 0.5rem;
   letter-spacing: 0.03em;
+}
+
+.txn__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
 }
 
 .txn__amount {
@@ -899,6 +907,7 @@ body::before {
 .txn--income  .txn__amount { color: var(--clr-income);  }
 .txn--expense .txn__amount { color: var(--clr-expense); }
 
+.txn__edit,
 .txn__delete {
   background: none;
   border: none;
@@ -913,7 +922,15 @@ body::before {
   flex-shrink: 0;
 }
 
+.txn:hover .txn__edit,
 .txn:hover .txn__delete { opacity: 0.6; }
+
+.txn__edit:hover {
+  opacity: 1 !important;
+  color: var(--clr-primary-2);
+  background: rgba(99,102,241,0.12);
+}
+
 .txn__delete:hover {
   opacity: 1 !important;
   color: var(--clr-expense);

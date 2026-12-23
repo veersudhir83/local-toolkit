@@ -18,6 +18,7 @@ function generateId() {
 
 // ── State ──────────────────────────────────────────────────────────────
 let transactions = loadTransactions();
+let editingId = null;
 
 // ── DOM References ─────────────────────────────────────────────────────
 const balanceEl      = document.getElementById('balance');
@@ -26,13 +27,15 @@ const totalExpenseEl = document.getElementById('total-expense');
 
 const toggleFormBtn  = document.getElementById('toggle-form-btn');
 const form           = document.getElementById('transaction-form');
+const submitBtn      = document.getElementById('submit-btn');
 const cancelBtn      = document.getElementById('cancel-btn');
 
-const descriptionEl  = document.getElementById('description');
-const amountEl       = document.getElementById('amount');
-const typeEl         = document.getElementById('type');
-const categoryEl     = document.getElementById('category');
-const dateEl         = document.getElementById('date');
+const descriptionEl   = document.getElementById('description');
+const amountEl        = document.getElementById('amount');
+const typeEl          = document.getElementById('type');
+const categoryEl      = document.getElementById('category');
+const paymentMethodEl = document.getElementById('payment-method');
+const dateEl          = document.getElementById('date');
 
 const searchEl         = document.getElementById('search');
 const filterTypeEl     = document.getElementById('filter-type');
@@ -58,6 +61,13 @@ const CAT_ICONS = {
   Entertainment: '🎬',
   Clothing:      '👕',
   Other:         '📦',
+};
+
+const PAYMENT_ICONS = {
+  'Credit Card': '💳',
+  'Cash':        '💵',
+  'PhonePay':    '📱',
+  'Other':       '🔄',
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────
@@ -162,6 +172,9 @@ function renderList() {
     li.dataset.id = t.id;
     const sign = t.type === 'income' ? '+' : '−';
     const icon = CAT_ICONS[t.category] || '📦';
+    const paymentHtml = t.paymentMethod
+      ? `<span class="txn__payment-pill">${PAYMENT_ICONS[t.paymentMethod] || '🔄'} ${escapeHtml(t.paymentMethod)}</span>`
+      : '';
 
     li.innerHTML = `
       <div class="txn__icon">${icon}</div>
@@ -170,18 +183,23 @@ function renderList() {
         <div class="txn__meta">
           <span class="txn__date">${formatDate(t.date)}</span>
           <span class="txn__cat-pill">${escapeHtml(t.category)}</span>
+          ${paymentHtml}
         </div>
       </div>
       <span class="txn__amount">${sign}${formatCurrency(t.amount)}</span>
-      <button class="txn__delete" aria-label="Delete transaction" title="Delete">✕</button>
+      <div class="txn__actions">
+        <button class="txn__edit" aria-label="Edit transaction" title="Edit">✎</button>
+        <button class="txn__delete" aria-label="Delete transaction" title="Delete">✕</button>
+      </div>
     `;
 
+    li.querySelector('.txn__edit').addEventListener('click', () => startEdit(t.id));
     li.querySelector('.txn__delete').addEventListener('click', () => deleteTransaction(t.id));
     listEl.appendChild(li);
   });
 }
 
-// ── Add / Delete ───────────────────────────────────────────────────────
+// ── Add / Edit / Delete ────────────────────────────────────────────────
 function addTransaction(data) {
   transactions.unshift({ id: generateId(), ...data });
   saveTransactions(transactions);
@@ -189,7 +207,34 @@ function addTransaction(data) {
   renderList();
 }
 
+function updateTransaction(id, data) {
+  const idx = transactions.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  transactions[idx] = { ...transactions[idx], ...data };
+  saveTransactions(transactions);
+  updateSummary();
+  renderList();
+}
+
+function startEdit(id) {
+  const t = transactions.find(x => x.id === id);
+  if (!t) return;
+
+  editingId = id;
+  descriptionEl.value   = t.description;
+  amountEl.value        = t.amount;
+  typeEl.value          = t.type;
+  categoryEl.value      = t.category;
+  paymentMethodEl.value = t.paymentMethod || 'Credit Card';
+  dateEl.value          = t.date;
+
+  submitBtn.textContent = 'Update Transaction';
+  openForm();
+  form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
 function deleteTransaction(id) {
+  if (editingId === id) closeForm();
   const item = listEl.querySelector(`[data-id="${id}"]`);
   if (item) {
     item.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
@@ -301,6 +346,8 @@ function closeForm() {
   form.classList.add('hidden');
   toggleFormBtn.setAttribute('aria-expanded', 'false');
   toggleFormBtn.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = ' Add a Transaction'; });
+  editingId = null;
+  submitBtn.textContent = 'Save Transaction';
   form.reset();
   dateEl.value = todayISO(); // restore after reset
   [descriptionEl, amountEl, dateEl].forEach(el => el.classList.remove('invalid'));
@@ -317,13 +364,20 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   if (!validateForm()) return;
 
-  addTransaction({
-    description: descriptionEl.value.trim(),
-    amount:      parseFloat(parseFloat(amountEl.value).toFixed(2)),
-    type:        typeEl.value,
-    category:    categoryEl.value,
-    date:        dateEl.value,
-  });
+  const payload = {
+    description:   descriptionEl.value.trim(),
+    amount:        parseFloat(parseFloat(amountEl.value).toFixed(2)),
+    type:          typeEl.value,
+    category:      categoryEl.value,
+    paymentMethod: paymentMethodEl.value,
+    date:          dateEl.value,
+  };
+
+  if (editingId) {
+    updateTransaction(editingId, payload);
+  } else {
+    addTransaction(payload);
+  }
 
   closeForm();
 });
