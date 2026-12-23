@@ -31,6 +31,16 @@ const CATEGORY_COLORS = {
 
 function catColor(cat) { return CATEGORY_COLORS[cat] || '#6b7599'; }
 
+const PAYMENT_COLORS = {
+  'Credit Card': '#6366f1',
+  'Cash':        '#22d3a0',
+  'PhonePay':    '#8b5cf6',
+  'Other':       '#f59e0b',
+  'Unspecified': '#6b7599',
+};
+
+function paymentColor(method) { return PAYMENT_COLORS[method] || '#6b7599'; }
+
 function rgba(hex, a) {
   const r = parseInt(hex.slice(1,3), 16);
   const g = parseInt(hex.slice(3,5), 16);
@@ -117,6 +127,17 @@ function groupByCategory(txns, type) {
     if (!map[t.category]) map[t.category] = { total: 0, count: 0 };
     map[t.category].total  += t.amount;
     map[t.category].count  += 1;
+  });
+  return map;
+}
+
+function groupByPaymentMethod(txns) {
+  const map = {};
+  txns.forEach(t => {
+    const method = t.paymentMethod || 'Unspecified';
+    if (!map[method]) map[method] = { income: 0, expense: 0, count: 0 };
+    map[method][t.type] += t.amount;
+    map[method].count   += 1;
   });
   return map;
 }
@@ -328,6 +349,115 @@ function buildDonut(canvasId, key, txns, type) {
   });
 }
 
+// ── Chart: Payment Method Doughnut & Bar ──────────────────────────────
+function buildPaymentDonut(txns) {
+  const groups = groupByPaymentMethod(txns.filter(t => t.type === 'expense'));
+  const labels = Object.keys(groups).sort((a, b) => groups[b].expense - groups[a].expense);
+  const data   = labels.map(l => groups[l].expense);
+  const colors = labels.map(paymentColor);
+
+  const ctx = document.getElementById('chart-payment-donut').getContext('2d');
+  if (charts.paymentDonut) charts.paymentDonut.destroy();
+
+  charts.paymentDonut = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data,
+        backgroundColor: colors.map(c => rgba(c, 0.85)),
+        borderColor:     colors,
+        borderWidth:     1,
+        hoverOffset:     10,
+        hoverBorderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 900, animateRotate: true, animateScale: true },
+      cutout: '65%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            usePointStyle: true,
+            pointStyle:    'circle',
+            padding:       16,
+            font:          { size: 12 },
+            color:         '#c5cce8',
+          },
+        },
+        tooltip: {
+          ...darkTooltip(),
+          callbacks: { label: c => `  ${c.label}: ${formatCurrency(c.parsed)}` },
+        },
+      },
+    },
+  });
+}
+
+function buildPaymentBar(txns) {
+  const groups   = groupByPaymentMethod(txns);
+  const labels   = Object.keys(groups).sort((a, b) =>
+    (groups[b].income + groups[b].expense) - (groups[a].income + groups[a].expense)
+  );
+  const incomes  = labels.map(m => groups[m].income  || 0);
+  const expenses = labels.map(m => groups[m].expense || 0);
+
+  const ctx = document.getElementById('chart-payment-bar').getContext('2d');
+  if (charts.paymentBar) charts.paymentBar.destroy();
+
+  charts.paymentBar = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Income',
+          data: incomes,
+          backgroundColor: rgba('#22d3a0', 0.7),
+          borderColor:     '#22d3a0',
+          borderWidth:     1,
+          borderRadius:    6,
+          borderSkipped:   false,
+        },
+        {
+          label: 'Expenses',
+          data: expenses,
+          backgroundColor: rgba('#f4536a', 0.7),
+          borderColor:     '#f4536a',
+          borderWidth:     1,
+          borderRadius:    6,
+          borderSkipped:   false,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { usePointStyle: true, pointStyle: 'circle', padding: 20 }
+        },
+        tooltip: {
+          ...darkTooltip(),
+          callbacks: { label: c => `  ${c.dataset.label}: ${formatCurrency(c.parsed.y)}` },
+        },
+      },
+      scales: {
+        y: {
+          grid: { color: GRID_COLOR },
+          ticks: { callback: v => '$' + (v >= 1000 ? (v/1000).toFixed(0)+'k' : v) },
+        },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+}
+
 // ── Breakdown Table ────────────────────────────────────────────────────
 function buildBreakdownTable(txns) {
   if (txns.length === 0) {
@@ -390,6 +520,8 @@ function renderDashboard() {
   buildTrendLine();
   buildDonut('chart-expense-donut', 'expenseDonut', txns, 'expense');
   buildDonut('chart-income-donut',  'incomeDonut',  txns, 'income');
+  buildPaymentDonut(txns);
+  buildPaymentBar(txns);
   buildBreakdownTable(txns);
 }
 
