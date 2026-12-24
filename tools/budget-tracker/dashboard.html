@@ -55,6 +55,10 @@
         <label for="dash-year-range">Filter by Year</label>
         <select id="dash-year-range"></select>
       </div>
+      <div class="dash-controls__group">
+        <label for="dash-payer">Filter by Payer</label>
+        <select id="dash-payer"></select>
+      </div>
       <button class="btn btn--outline" id="dash-reset" style="align-self:flex-end">↺ Reset</button>
     </div>
 
@@ -165,6 +169,35 @@
         </div>
         <div class="chart-card__body">
           <canvas id="chart-payment-bar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4: Spending by Payer -->
+    <div class="chart-grid">
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Expenses by Payer</div>
+            <div class="chart-card__subtitle">Sudheer, Sruthi &amp; other payers</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--expense">Expenses</span>
+        </div>
+        <div class="chart-card__body chart-card__body--donut">
+          <canvas id="chart-payer-donut"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card fade-up">
+        <div class="chart-card__header">
+          <div>
+            <div class="chart-card__title">Income vs Expenses by Payer</div>
+            <div class="chart-card__subtitle">Separate tracking per person</div>
+          </div>
+          <span class="chart-card__badge chart-card__badge--neutral">Bar Chart</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="chart-payer-bar"></canvas>
         </div>
       </div>
     </div>

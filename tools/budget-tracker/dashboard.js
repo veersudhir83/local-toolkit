@@ -25,21 +25,38 @@ const CATEGORY_COLORS = {
   Utilities:     '#06b6d4',
   Health:        '#22d3a0',
   Entertainment: '#f97316',
-  Clothing:      '#ec4899',
-  Other:         '#6b7599',
+  Clothing:           '#ec4899',
+  'Credit Card Bill': '#14b8a6',
+  Other:              '#6b7599',
 };
 
 function catColor(cat) { return CATEGORY_COLORS[cat] || '#6b7599'; }
 
 const PAYMENT_COLORS = {
-  'Credit Card': '#6366f1',
-  'Cash':        '#22d3a0',
-  'PhonePay':    '#8b5cf6',
-  'Other':       '#f59e0b',
-  'Unspecified': '#6b7599',
+  'Credit Card':  '#6366f1',
+  'Bank Account': '#0ea5e9',
+  'Cash':         '#22d3a0',
+  'PhonePay':     '#8b5cf6',
+  'Other':        '#f59e0b',
+  'Unspecified':  '#6b7599',
 };
 
 function paymentColor(method) { return PAYMENT_COLORS[method] || '#6b7599'; }
+
+const BUILTIN_PAYERS = ['Sudheer', 'Sruthi'];
+const PAYER_COLORS = {
+  Sudheer:     '#6366f1',
+  Sruthi:      '#ec4899',
+  Unspecified: '#6b7599',
+};
+const CUSTOM_PAYER_PALETTE = ['#22d3a0', '#f59e0b', '#06b6d4', '#f97316', '#8b5cf6', '#3b82f6'];
+
+function payerColor(payer) {
+  if (PAYER_COLORS[payer]) return PAYER_COLORS[payer];
+  let hash = 0;
+  for (let i = 0; i < payer.length; i++) hash = (hash * 31 + payer.charCodeAt(i)) >>> 0;
+  return CUSTOM_PAYER_PALETTE[hash % CUSTOM_PAYER_PALETTE.length];
+}
 
 function rgba(hex, a) {
   const r = parseInt(hex.slice(1,3), 16);
@@ -83,6 +100,7 @@ let charts = {};
 // ── DOM refs ───────────────────────────────────────────────────────────
 const dashMonthEl   = document.getElementById('dash-month');
 const dashYearEl    = document.getElementById('dash-year-range');
+const dashPayerEl   = document.getElementById('dash-payer');
 const dashResetBtn  = document.getElementById('dash-reset');
 
 const dashIncomeEl  = document.getElementById('dash-income');
@@ -101,10 +119,16 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
+function getPayerFilteredTransactions() {
+  const payer = dashPayerEl.value;
+  if (!payer || payer === 'all') return allTransactions;
+  return allTransactions.filter(t => (t.payer || 'Unspecified') === payer);
+}
+
 function getFilteredTransactions() {
   const month = dashMonthEl.value;
   const year  = dashYearEl.value;
-  return allTransactions.filter(t => {
+  return getPayerFilteredTransactions().filter(t => {
     if (month && !t.date.startsWith(month))                   return false;
     if (year && year !== 'all' && !t.date.startsWith(year))   return false;
     return true;
@@ -138,6 +162,17 @@ function groupByPaymentMethod(txns) {
     if (!map[method]) map[method] = { income: 0, expense: 0, count: 0 };
     map[method][t.type] += t.amount;
     map[method].count   += 1;
+  });
+  return map;
+}
+
+function groupByPayer(txns) {
+  const map = {};
+  txns.forEach(t => {
+    const payer = (t.payer || '').trim() || 'Unspecified';
+    if (!map[payer]) map[payer] = { income: 0, expense: 0, count: 0 };
+    map[payer][t.type] += t.amount;
+    map[payer].count   += 1;
   });
   return map;
 }
@@ -184,7 +219,7 @@ function updateKPIs(txns) {
 
 // ── Chart: Monthly Bar ────────────────────────────────────────────────
 function buildMonthlyBar() {
-  const monthly  = groupByMonth(allTransactions);
+  const monthly  = groupByMonth(getPayerFilteredTransactions());
   const labels   = Object.keys(monthly).sort();
   const incomes  = labels.map(m => monthly[m].income  || 0);
   const expenses = labels.map(m => monthly[m].expense || 0);
@@ -244,7 +279,7 @@ function buildMonthlyBar() {
 
 // ── Chart: Trend Line ─────────────────────────────────────────────────
 function buildTrendLine() {
-  const monthly  = groupByMonth(allTransactions);
+  const monthly  = groupByMonth(getPayerFilteredTransactions());
   const labels   = Object.keys(monthly).sort();
   let running    = 0;
   const net      = labels.map(m => {
@@ -458,6 +493,115 @@ function buildPaymentBar(txns) {
   });
 }
 
+// ── Chart: Payer Doughnut & Bar ───────────────────────────────────────
+function buildPayerDonut(txns) {
+  const groups = groupByPayer(txns.filter(t => t.type === 'expense'));
+  const labels = Object.keys(groups).sort((a, b) => groups[b].expense - groups[a].expense);
+  const data   = labels.map(l => groups[l].expense);
+  const colors = labels.map(payerColor);
+
+  const ctx = document.getElementById('chart-payer-donut').getContext('2d');
+  if (charts.payerDonut) charts.payerDonut.destroy();
+
+  charts.payerDonut = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data,
+        backgroundColor: colors.map(c => rgba(c, 0.85)),
+        borderColor:     colors,
+        borderWidth:     1,
+        hoverOffset:     10,
+        hoverBorderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 900, animateRotate: true, animateScale: true },
+      cutout: '65%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            usePointStyle: true,
+            pointStyle:    'circle',
+            padding:       16,
+            font:          { size: 12 },
+            color:         '#c5cce8',
+          },
+        },
+        tooltip: {
+          ...darkTooltip(),
+          callbacks: { label: c => `  ${c.label}: ${formatCurrency(c.parsed)}` },
+        },
+      },
+    },
+  });
+}
+
+function buildPayerBar(txns) {
+  const groups   = groupByPayer(txns);
+  const labels   = Object.keys(groups).sort((a, b) =>
+    (groups[b].income + groups[b].expense) - (groups[a].income + groups[a].expense)
+  );
+  const incomes  = labels.map(p => groups[p].income  || 0);
+  const expenses = labels.map(p => groups[p].expense || 0);
+
+  const ctx = document.getElementById('chart-payer-bar').getContext('2d');
+  if (charts.payerBar) charts.payerBar.destroy();
+
+  charts.payerBar = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Income',
+          data: incomes,
+          backgroundColor: rgba('#22d3a0', 0.7),
+          borderColor:     '#22d3a0',
+          borderWidth:     1,
+          borderRadius:    6,
+          borderSkipped:   false,
+        },
+        {
+          label: 'Expenses',
+          data: expenses,
+          backgroundColor: rgba('#f4536a', 0.7),
+          borderColor:     '#f4536a',
+          borderWidth:     1,
+          borderRadius:    6,
+          borderSkipped:   false,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { usePointStyle: true, pointStyle: 'circle', padding: 20 }
+        },
+        tooltip: {
+          ...darkTooltip(),
+          callbacks: { label: c => `  ${c.dataset.label}: ${formatCurrency(c.parsed.y)}` },
+        },
+      },
+      scales: {
+        y: {
+          grid: { color: GRID_COLOR },
+          ticks: { callback: v => '$' + (v >= 1000 ? (v/1000).toFixed(0)+'k' : v) },
+        },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+}
+
 // ── Breakdown Table ────────────────────────────────────────────────────
 function buildBreakdownTable(txns) {
   if (txns.length === 0) {
@@ -512,6 +656,22 @@ function populateYears() {
     years.map(y => `<option value="${y}">${y}</option>`).join('');
 }
 
+function populatePayers() {
+  const customPayers = [...new Set(
+    allTransactions
+      .map(t => (t.payer || '').trim())
+      .filter(p => p && !BUILTIN_PAYERS.includes(p))
+  )].sort((a, b) => a.localeCompare(b));
+  const hasUnspecified = allTransactions.some(t => !(t.payer || '').trim());
+
+  const options = ['all', ...BUILTIN_PAYERS, ...customPayers, ...(hasUnspecified ? ['Unspecified'] : [])];
+  dashPayerEl.innerHTML = options
+    .map(p => p === 'all'
+      ? '<option value="all">All Payers</option>'
+      : `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+    .join('');
+}
+
 // ── Full render ────────────────────────────────────────────────────────
 function renderDashboard() {
   const txns = getFilteredTransactions();
@@ -522,6 +682,8 @@ function renderDashboard() {
   buildDonut('chart-income-donut',  'incomeDonut',  txns, 'income');
   buildPaymentDonut(txns);
   buildPaymentBar(txns);
+  buildPayerDonut(txns);
+  buildPayerBar(txns);
   buildBreakdownTable(txns);
 }
 
@@ -536,13 +698,17 @@ dashYearEl.addEventListener('change', () => {
   renderDashboard();
 });
 
+dashPayerEl.addEventListener('change', renderDashboard);
+
 dashResetBtn.addEventListener('click', () => {
   dashMonthEl.value = '';
   dashYearEl.value  = 'all';
+  dashPayerEl.value = 'all';
   renderDashboard();
 });
 
 // ── Init ───────────────────────────────────────────────────────────────
 dashMonthEl.value = currentMonth();
 populateYears();
+populatePayers();
 renderDashboard();

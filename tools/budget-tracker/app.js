@@ -30,16 +30,20 @@ const form           = document.getElementById('transaction-form');
 const submitBtn      = document.getElementById('submit-btn');
 const cancelBtn      = document.getElementById('cancel-btn');
 
-const descriptionEl   = document.getElementById('description');
-const amountEl        = document.getElementById('amount');
-const typeEl          = document.getElementById('type');
-const categoryEl      = document.getElementById('category');
-const paymentMethodEl = document.getElementById('payment-method');
-const dateEl          = document.getElementById('date');
+const descriptionEl      = document.getElementById('description');
+const amountEl           = document.getElementById('amount');
+const typeEl             = document.getElementById('type');
+const categoryEl         = document.getElementById('category');
+const paymentMethodEl    = document.getElementById('payment-method');
+const payerEl            = document.getElementById('payer');
+const payerCustomGroupEl = document.getElementById('payer-custom-group');
+const payerCustomEl      = document.getElementById('payer-custom');
+const dateEl             = document.getElementById('date');
 
 const searchEl         = document.getElementById('search');
 const filterTypeEl     = document.getElementById('filter-type');
 const filterCategoryEl = document.getElementById('filter-category');
+const filterPayerEl    = document.getElementById('filter-payer');
 
 const listEl        = document.getElementById('transaction-list');
 const emptyStateEl  = document.getElementById('empty-state');
@@ -59,16 +63,20 @@ const CAT_ICONS = {
   Utilities:     '⚡',
   Health:        '❤️',
   Entertainment: '🎬',
-  Clothing:      '👕',
-  Other:         '📦',
+  Clothing:           '👕',
+  'Credit Card Bill': '💳',
+  Other:              '📦',
 };
 
 const PAYMENT_ICONS = {
-  'Credit Card': '💳',
-  'Cash':        '💵',
-  'PhonePay':    '📱',
-  'Other':       '🔄',
+  'Credit Card':  '💳',
+  'Bank Account': '🏦',
+  'Cash':         '💵',
+  'PhonePay':     '📱',
+  'Other':        '🔄',
 };
+
+const BUILTIN_PAYERS = ['Sudheer', 'Sruthi'];
 
 // ── Helpers ────────────────────────────────────────────────────────────
 function formatCurrency(amount) {
@@ -136,16 +144,48 @@ function updateSummary() {
 }
 
 // ── Render List ────────────────────────────────────────────────────────
+function getSelectedPayer() {
+  return payerEl.value === '__custom__' ? payerCustomEl.value.trim() : payerEl.value;
+}
+
+function toggleCustomPayer() {
+  const isCustom = payerEl.value === '__custom__';
+  payerCustomGroupEl.classList.toggle('hidden', !isCustom);
+  if (isCustom && !form.classList.contains('hidden')) {
+    payerCustomEl.focus();
+  }
+}
+
+function populatePayerFilter() {
+  const prev = filterPayerEl.value;
+  const customPayers = [...new Set(
+    transactions
+      .map(t => (t.payer || '').trim())
+      .filter(p => p && !BUILTIN_PAYERS.includes(p))
+  )].sort((a, b) => a.localeCompare(b));
+
+  const options = ['all', ...BUILTIN_PAYERS, ...customPayers];
+  filterPayerEl.innerHTML = options
+    .map(p => p === 'all'
+      ? '<option value="all">All Payers</option>'
+      : `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+    .join('');
+
+  filterPayerEl.value = options.includes(prev) ? prev : 'all';
+}
+
 function getFiltered() {
-  const query = searchEl.value.trim().toLowerCase();
-  const typeF = filterTypeEl.value;
-  const catF  = filterCategoryEl.value;
+  const query  = searchEl.value.trim().toLowerCase();
+  const typeF  = filterTypeEl.value;
+  const catF   = filterCategoryEl.value;
+  const payerF = filterPayerEl.value;
 
   return transactions
     .filter(t => {
-      if (typeF !== 'all' && t.type !== typeF) return false;
-      if (catF  !== 'all' && t.category !== catF) return false;
-      if (query && !t.description.toLowerCase().includes(query)) return false;
+      if (typeF  !== 'all' && t.type !== typeF) return false;
+      if (catF   !== 'all' && t.category !== catF) return false;
+      if (payerF !== 'all' && (t.payer || '') !== payerF) return false;
+      if (query  && !t.description.toLowerCase().includes(query)) return false;
       return true;
     })
     .sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
@@ -175,6 +215,9 @@ function renderList() {
     const paymentHtml = t.paymentMethod
       ? `<span class="txn__payment-pill">${PAYMENT_ICONS[t.paymentMethod] || '🔄'} ${escapeHtml(t.paymentMethod)}</span>`
       : '';
+    const payerHtml = t.payer
+      ? `<span class="txn__payer-pill">👤 ${escapeHtml(t.payer)}</span>`
+      : '';
 
     li.innerHTML = `
       <div class="txn__icon">${icon}</div>
@@ -184,6 +227,7 @@ function renderList() {
           <span class="txn__date">${formatDate(t.date)}</span>
           <span class="txn__cat-pill">${escapeHtml(t.category)}</span>
           ${paymentHtml}
+          ${payerHtml}
         </div>
       </div>
       <span class="txn__amount">${sign}${formatCurrency(t.amount)}</span>
@@ -203,6 +247,7 @@ function renderList() {
 function addTransaction(data) {
   transactions.unshift({ id: generateId(), ...data });
   saveTransactions(transactions);
+  populatePayerFilter();
   updateSummary();
   renderList();
 }
@@ -212,6 +257,7 @@ function updateTransaction(id, data) {
   if (idx === -1) return;
   transactions[idx] = { ...transactions[idx], ...data };
   saveTransactions(transactions);
+  populatePayerFilter();
   updateSummary();
   renderList();
 }
@@ -226,6 +272,15 @@ function startEdit(id) {
   typeEl.value          = t.type;
   categoryEl.value      = t.category;
   paymentMethodEl.value = t.paymentMethod || 'Credit Card';
+  const payer = (t.payer || '').trim();
+  if (!payer || BUILTIN_PAYERS.includes(payer)) {
+    payerEl.value       = payer || 'Sudheer';
+    payerCustomEl.value = '';
+  } else {
+    payerEl.value       = '__custom__';
+    payerCustomEl.value = payer;
+  }
+  toggleCustomPayer();
   dateEl.value          = t.date;
 
   submitBtn.textContent = 'Update Transaction';
@@ -243,12 +298,14 @@ function deleteTransaction(id) {
     setTimeout(() => {
       transactions = transactions.filter(t => t.id !== id);
       saveTransactions(transactions);
+      populatePayerFilter();
       updateSummary();
       renderList();
     }, 200);
   } else {
     transactions = transactions.filter(t => t.id !== id);
     saveTransactions(transactions);
+    populatePayerFilter();
     updateSummary();
     renderList();
   }
@@ -295,6 +352,7 @@ function importTransactions(file) {
         .sort((a, b) => b.date > a.date ? 1 : b.date < a.date ? -1 : 0);
 
       saveTransactions(transactions);
+      populatePayerFilter();
       updateSummary();
       renderList();
 
@@ -324,12 +382,16 @@ function showStatus(msg, isError) {
 // ── Form Validation ────────────────────────────────────────────────────
 function validateForm() {
   let valid = true;
-  [descriptionEl, amountEl, dateEl].forEach(el => el.classList.remove('invalid'));
+  [descriptionEl, amountEl, dateEl, payerCustomEl].forEach(el => el.classList.remove('invalid'));
 
   if (!descriptionEl.value.trim()) { descriptionEl.classList.add('invalid'); valid = false; }
   const amt = parseFloat(amountEl.value);
   if (isNaN(amt) || amt <= 0)      { amountEl.classList.add('invalid');     valid = false; }
   if (!dateEl.value)               { dateEl.classList.add('invalid');       valid = false; }
+  if (payerEl.value === '__custom__' && !payerCustomEl.value.trim()) {
+    payerCustomEl.classList.add('invalid');
+    valid = false;
+  }
 
   return valid;
 }
@@ -349,8 +411,10 @@ function closeForm() {
   editingId = null;
   submitBtn.textContent = 'Save Transaction';
   form.reset();
+  payerEl.value = 'Sudheer';
+  toggleCustomPayer();
   dateEl.value = todayISO(); // restore after reset
-  [descriptionEl, amountEl, dateEl].forEach(el => el.classList.remove('invalid'));
+  [descriptionEl, amountEl, dateEl, payerCustomEl].forEach(el => el.classList.remove('invalid'));
 }
 
 // ── Event Listeners ────────────────────────────────────────────────────
@@ -359,6 +423,15 @@ toggleFormBtn.addEventListener('click', () => {
 });
 
 cancelBtn.addEventListener('click', closeForm);
+
+categoryEl.addEventListener('change', () => {
+  if (!editingId && categoryEl.value === 'Credit Card Bill') {
+    typeEl.value = 'expense';
+    paymentMethodEl.value = 'Bank Account';
+  }
+});
+
+payerEl.addEventListener('change', toggleCustomPayer);
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -370,6 +443,7 @@ form.addEventListener('submit', e => {
     type:          typeEl.value,
     category:      categoryEl.value,
     paymentMethod: paymentMethodEl.value,
+    payer:         getSelectedPayer(),
     date:          dateEl.value,
   };
 
@@ -385,10 +459,12 @@ form.addEventListener('submit', e => {
 searchEl.addEventListener('input', renderList);
 filterTypeEl.addEventListener('change', renderList);
 filterCategoryEl.addEventListener('change', renderList);
+filterPayerEl.addEventListener('change', renderList);
 exportBtn.addEventListener('click', exportTransactions);
 importInput.addEventListener('change', e => importTransactions(e.target.files[0]));
 
 // ── Init ───────────────────────────────────────────────────────────────
 dateEl.value = todayISO();
+populatePayerFilter();
 updateSummary();
 renderList();

@@ -114,6 +114,7 @@
               <option value="Health">❤️ Health</option>
               <option value="Entertainment">🎬 Entertainment</option>
               <option value="Clothing">👕 Clothing</option>
+              <option value="Credit Card Bill">💳 Credit Card Bill</option>
               <option value="Other">📦 Other</option>
             </select>
           </div>
@@ -121,10 +122,26 @@
             <label for="payment-method">Payment Method</label>
             <select id="payment-method">
               <option value="Credit Card">💳 Credit Card</option>
+              <option value="Bank Account">🏦 Bank Account</option>
               <option value="Cash">💵 Cash</option>
               <option value="PhonePay">📱 PhonePay</option>
               <option value="Other">🔄 Other</option>
             </select>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group">
+            <label for="payer">Spent By</label>
+            <select id="payer">
+              <option value="Sudheer" selected>👤 Sudheer</option>
+              <option value="Sruthi">👤 Sruthi</option>
+              <option value="__custom__">✏️ Other…</option>
+            </select>
+          </div>
+          <div class="form__group hidden" id="payer-custom-group">
+            <label for="payer-custom">Payer Name</label>
+            <input type="text" id="payer-custom" placeholder="Enter payer name…" autocomplete="off" />
           </div>
           <div class="form__group">
             <label for="date">Date</label>
@@ -165,7 +182,13 @@
         <option value="Health">Health</option>
         <option value="Entertainment">Entertainment</option>
         <option value="Clothing">Clothing</option>
+        <option value="Credit Card Bill">Credit Card Bill</option>
         <option value="Other">Other</option>
+      </select>
+      <select class="filters__select" id="filter-payer" aria-label="Filter by payer">
+        <option value="all">All Payers</option>
+        <option value="Sudheer">Sudheer</option>
+        <option value="Sruthi">Sruthi</option>
       </select>
     </div>
 

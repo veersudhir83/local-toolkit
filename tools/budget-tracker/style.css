@@ -876,7 +876,8 @@ body::before {
 }
 
 .txn__cat-pill,
-.txn__payment-pill {
+.txn__payment-pill,
+.txn__payer-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
