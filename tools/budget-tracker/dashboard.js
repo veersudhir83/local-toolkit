@@ -21,6 +21,7 @@ const CATEGORY_COLORS = {
   Freelance:     '#8b5cf6',
   Food:          '#f59e0b',
   Rent:          '#f4536a',
+  Home:          '#a855f7',
   Transport:     '#3b82f6',
   Utilities:     '#06b6d4',
   Health:        '#22d3a0',

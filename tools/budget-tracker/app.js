@@ -59,6 +59,7 @@ const CAT_ICONS = {
   Freelance:     '🧑‍💻',
   Food:          '🍔',
   Rent:          '🏠',
+  Home:          '🏡',
   Transport:     '🚗',
   Utilities:     '⚡',
   Health:        '❤️',
