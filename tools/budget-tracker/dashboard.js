@@ -28,6 +28,7 @@ const CATEGORY_COLORS = {
   Entertainment: '#f97316',
   Clothing:           '#ec4899',
   'Credit Card Bill': '#14b8a6',
+  Gift:               '#e11d48',
   Other:              '#6b7599',
 };
 
@@ -101,6 +102,8 @@ let charts = {};
 // ── DOM refs ───────────────────────────────────────────────────────────
 const dashMonthEl   = document.getElementById('dash-month');
 const dashYearEl    = document.getElementById('dash-year-range');
+const dashFromEl    = document.getElementById('dash-from');
+const dashToEl      = document.getElementById('dash-to');
 const dashPayerEl   = document.getElementById('dash-payer');
 const dashResetBtn  = document.getElementById('dash-reset');
 
@@ -129,9 +132,13 @@ function getPayerFilteredTransactions() {
 function getFilteredTransactions() {
   const month = dashMonthEl.value;
   const year  = dashYearEl.value;
+  const from  = dashFromEl.value;
+  const to    = dashToEl.value;
   return getPayerFilteredTransactions().filter(t => {
     if (month && !t.date.startsWith(month))                   return false;
     if (year && year !== 'all' && !t.date.startsWith(year))   return false;
+    if (from && t.date < from)                                return false;
+    if (to && t.date > to)                                    return false;
     return true;
   });
 }
@@ -637,7 +644,6 @@ function buildBreakdownTable(txns) {
       <td><span class="type-badge type-badge--${r.type}">${r.type}</span></td>
       <td class="num ${r.type === 'income' ? 'clr-income' : 'clr-expense'}">${formatCurrency(r.total)}</td>
       <td class="num">${r.count}</td>
-      <td class="num">${formatCurrency(r.total / r.count)}</td>
       <td>
         <div class="bar-cell">
           <div class="bar-cell__track">
@@ -689,21 +695,50 @@ function renderDashboard() {
 }
 
 // ── Controls ───────────────────────────────────────────────────────────
+function clearDateRange() {
+  dashFromEl.value = '';
+  dashToEl.value   = '';
+  dashFromEl.removeAttribute('max');
+  dashToEl.removeAttribute('min');
+}
+
+function onDateRangeChange() {
+  if (dashFromEl.value || dashToEl.value) {
+    dashMonthEl.value = '';
+    dashYearEl.value  = 'all';
+  }
+  if (dashFromEl.value) dashToEl.min = dashFromEl.value;
+  else dashToEl.removeAttribute('min');
+  if (dashToEl.value) dashFromEl.max = dashToEl.value;
+  else dashFromEl.removeAttribute('max');
+  renderDashboard();
+}
+
 dashMonthEl.addEventListener('change', () => {
-  if (dashMonthEl.value) dashYearEl.value = 'all';
+  if (dashMonthEl.value) {
+    dashYearEl.value = 'all';
+    clearDateRange();
+  }
   renderDashboard();
 });
 
 dashYearEl.addEventListener('change', () => {
-  if (dashYearEl.value !== 'all') dashMonthEl.value = '';
+  if (dashYearEl.value !== 'all') {
+    dashMonthEl.value = '';
+    clearDateRange();
+  }
   renderDashboard();
 });
+
+dashFromEl.addEventListener('change', onDateRangeChange);
+dashToEl.addEventListener('change', onDateRangeChange);
 
 dashPayerEl.addEventListener('change', renderDashboard);
 
 dashResetBtn.addEventListener('click', () => {
   dashMonthEl.value = '';
   dashYearEl.value  = 'all';
+  clearDateRange();
   dashPayerEl.value = 'all';
   renderDashboard();
 });

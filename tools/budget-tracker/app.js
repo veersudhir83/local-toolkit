@@ -66,6 +66,7 @@ const CAT_ICONS = {
   Entertainment: '🎬',
   Clothing:           '👕',
   'Credit Card Bill': '💳',
+  Gift:               '🎁',
   Other:              '📦',
 };
 
