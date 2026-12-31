@@ -656,7 +656,22 @@ function buildBreakdownTable(txns) {
   `).join('');
 }
 
-// ── Year dropdown ──────────────────────────────────────────────────────
+// ── Month & Year dropdowns ─────────────────────────────────────────────
+function formatMonthLabel(ym) {
+  const [y, m] = ym.split('-');
+  return new Date(Number(y), Number(m) - 1, 1)
+    .toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
+function populateMonths() {
+  const months = [...new Set([
+    currentMonth(),
+    ...allTransactions.map(t => (t.date || '').slice(0, 7)).filter(Boolean)
+  ])].sort().reverse();
+  dashMonthEl.innerHTML = '<option value="">All Months</option>' +
+    months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+}
+
 function populateYears() {
   const years = [...new Set(allTransactions.map(t => t.date.slice(0, 4)))].sort().reverse();
   dashYearEl.innerHTML = '<option value="all">All Years</option>' +
@@ -744,6 +759,7 @@ dashResetBtn.addEventListener('click', () => {
 });
 
 // ── Init ───────────────────────────────────────────────────────────────
+populateMonths();
 dashMonthEl.value = currentMonth();
 populateYears();
 populatePayers();
